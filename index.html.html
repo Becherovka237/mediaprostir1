@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МЕДІАПРОСТІР — Інформаційний портал новин</title>
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Підключення редакційних шрифтів: Merriweather (заголовки) та Inter (основний текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',     // Глибокий темно-синій / графітовий
+                            primary: '#1e3a8a',  // Редакційний синій
+                            accent: '#be123c',   // Журналістський бордовий акцент
+                            light: '#f8fafc',    // Світлий фон сторінки
+                            surface: '#ffffff',  // Картки
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Анімація біжучого рядка Breaking News */
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-ticker {
+            display: flex;
+            width: max-content;
+            animation: ticker 38s linear infinite;
+        }
+        .animate-ticker:hover {
+            animation-play-state: paused;
+        }
+        /* Плавне приховування скролбару для меню рубрик на мобільних */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Кастомний повзунок для аудіоплеєра */
+        input[type="range"].audio-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"].audio-slider::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+        }
+        input[type="range"].audio-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -4px;
+            background-color: #be123c;
+            height: 14px;
+            width: 14px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-slate-900 font-sans antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- ==================== ВЕРХНЯ СЛУЖБОВА ПАНЕЛЬ ==================== -->
+    <div class="bg-brand-dark text-slate-300 text-xs border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-4">
+                <span id="current-date" class="font-medium text-slate-200">Субота, 5 грудня 2026</span>
+                <span class="hidden sm:inline text-slate-600">|</span>
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Сайт створено студенткою групи ЖРН-15с Аріаною САВЧУК
+                </span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="openAboutModal()" class="hover:text-white transition-colors underline decoration-slate-600 underline-offset-4">
+                    Про проєкт та редакцію
+                </button>
+                <span class="text-slate-600">|</span>
+<a href="https://t.me/mediaprostirportal" target="_blank" rel="noopener noreferrer"
+   title="Наш Telegram-канал: @mediaprostirportal"
+   class="inline-flex items-center gap-1.5 text-slate-200 hover:text-sky-400 transition-colors font-medium">
+    <span class="w-5 h-5 rounded-full overflow-hidden border border-slate-600 bg-brand-dark flex items-center justify-center shrink-0">
+        <img src="Телеграм лого1.jfif" alt="Telegram МЕДІАПРОСТІР"
+             onerror="this.outerHTML='<svg class=\'w-3.5 h-3.5 text-sky-400\' fill=\'currentColor\' viewBox=\'0 0 24 24\'><path d=\'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z\'/></svg>';"
+             class="w-full h-full object-cover">
+    </span>
+    <span class="hidden sm:inline">Telegram</span>
+</a>
+                <span class="text-slate-400">Львів • Київ • Україна</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== РЯДОК ТЕРМІНОВИХ НОВИН (BREAKING NEWS) ==================== -->
+    <div class="bg-brand-accent text-white text-xs sm:text-sm overflow-hidden border-b border-rose-900">
+        <div class="max-w-7xl mx-auto flex items-center">
+            <div class="bg-rose-950 px-3 sm:px-4 py-2 font-bold uppercase tracking-wider shrink-0 flex items-center gap-2 z-10 shadow-md">
+                <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                Терміново
+            </div>
+            <div class="overflow-hidden py-2 flex-1 relative">
+                <div class="animate-ticker space-x-10 px-4">
+                    <button onclick="openArticle(1)" class="hover:underline font-medium whitespace-nowrap">
+                        • У Львові відкрили інтерактивну лабораторію дата-журналістики для студентів медіафакультетів
+                    </button>
+                    <button onclick="openArticle(4)" class="hover:underline font-medium whitespace-nowrap">
+                        • Штучний інтелект у редакціях: як українські медіа впроваджують перевірку фактів у реальному часі
+                    </button>
+                    <button onclick="openArticle(2)" class="hover:underline font-medium whitespace-nowrap">
+                        • Прем'єра документального аудіосеріалу про відновлення культурної спадщини: слухайте перший епізод
+                    </button>
+                    <!-- Дублікат для безперервного циклу -->
+                    <button onclick="openArticle(1)" class="hover:underline font-medium whitespace-nowrap">
+                        • У Львові відкрили інтерактивну лабораторію дата-журналістики для студентів медіафакультетів
+                    </button>
+                    <button onclick="openArticle(4)" class="hover:underline font-medium whitespace-nowrap">
+                        • Штучний інтелект у редакціях: як українські медіа впроваджують перевірку фактів у реальному часі
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ГОЛОВНА ШАПКА ТА ПОШУК ==================== -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <!-- Логотип -->
+                <div class="flex items-center justify-between">
+                    <a href="#" onclick="resetToHome(event)" class="group flex items-center gap-3 focus:outline-none">
+                        <div class="w-10 h-10 rounded-xl bg-brand-dark text-white flex items-center justify-center font-serif font-black text-xl tracking-tighter group-hover:bg-brand-accent transition-colors">
+                            МП
+                        </div>
+                        <div>
+                            <div class="font-serif font-black text-2xl sm:text-3xl tracking-tight text-brand-dark leading-none">
+                                МЕДІА<span class="text-brand-accent">ПРОСТІР</span>
+                            </div>
+                            <p class="text-[11px] uppercase tracking-widest text-slate-500 font-semibold mt-0.5">
+                                Незалежний медіапортал
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Кнопка швидкого відкриття подкасту на мобільних -->
+                    <button onclick="openArticle(2)" class="md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-brand-accent text-xs font-semibold border border-rose-200">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"/></svg>
+                        Подкаст
+                    </button>
+                </div>
+
+                <!-- Поле пошуку в реальному часі -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+                <div class="relative w-full md:w-80 lg:w-96">
+                    <div class="relative flex items-center">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Пошук новин, тем, авторів..." 
+                            oninput="handleSearch(this.value)"
+                            class="w-full pl-10 pr-9 py-2 bg-slate-100 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-brand-primary focus:ring-2 focus:ring-blue-100 transition-all"
+                        >
+                        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 text-slate-400 hover:text-slate-700 p-1" title="Очистити пошук">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+<!-- БЛОК 3А: Кнопка додавання матеріалу -->
+    <button type="button" onclick="toggleSubmissionModule()"
+            class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-brand-accent hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
+        </svg>
+        <span>Додати матеріал</span>
+    </button>
+</div>
+</div>
+            <!-- Навігаційне меню рубрик -->
+            <nav aria-label="Рубрики порталу" class="border-t border-slate-100 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar">
+                <ul id="category-nav" class="flex items-center space-x-1 sm:space-x-2 py-2.5 whitespace-nowrap">
+                    <!-- Генерується через JavaScript -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== ОСНОВНИЙ КОНТЕЙНЕР СТОРІНКИ ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+<!-- БЛОК 3Б: Інтерактивний модуль додавання матеріалів та файлів на сторінці -->
+<section id="submission-module" class="hidden mb-8 bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8">
+    <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+        <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-50 text-brand-accent text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                Редакційний модуль публікації
+            </span>
+            <h2 class="font-serif font-bold text-xl sm:text-2xl text-brand-dark">
+                Додати новий матеріал та прикріпити файли
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                Заповніть поля та додайте фото, аудіо або відеофайл безпосередньо зі свого пристрою — публікація з’явиться у стрічці порталу одразу.
+            </p>
+        </div>
+        <button type="button" onclick="toggleSubmissionModule()"
+                class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0"
+                aria-label="Закрити модуль">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+    </div>
+
+    <form id="new-article-form" onsubmit="handleNewArticleSubmit(event)" class="space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="sub-title" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Заголовок матеріалу *
+                </label>
+                <input type="text" id="sub-title" required
+                       placeholder="Наприклад: Новий медіапроєкт студентів у Львові"
+                       class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-brand-primary focus:outline-none">
+            </div>
+            <div>
+                <label for="sub-author" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Автор матеріалу *
+                </label>
+                <input type="text" id="sub-author" required value="Аріана Савчук"
+                       class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-brand-primary focus:outline-none">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="sub-category" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Рубрика
+                </label>
+                <select id="sub-category"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-brand-primary focus:outline-none">
+                    <option value="Суспільство">Суспільство</option>
+                    <option value="Культура та медіа">Культура та медіа</option>
+                    <option value="Технології">Технології</option>
+                    <option value="Подкасти та аудіо">Подкасти та аудіо</option>
+                    <option value="Відеорепортажі">Відеорепортажі</option>
+                    <option value="Колонка Аріани">Колонка Аріани</option>
+                </select>
+            </div>
+            <div>
+                <label for="sub-format" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Формат публікації
+                </label>
+                <select id="sub-format"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-brand-primary focus:outline-none">
+                    <option value="Стаття|article">Стаття</option>
+                    <option value="Фоторепортаж|camera">Фоторепортаж</option>
+                    <option value="Аудіо / Подкаст|audio">Аудіо / Подкаст</option>
+                    <option value="Відеорепортаж|video">Відеорепортаж</option>
+                </select>
+            </div>
+        </div>
+
+        <div>
+            <label for="sub-subtitle" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Лід / Короткий анонс *
+            </label>
+            <input type="text" id="sub-subtitle" required
+                   placeholder="Короткий опис суті матеріалу (1–2 речення)..."
+                   class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-brand-primary focus:outline-none">
+        </div>
+
+        <div>
+            <label for="sub-content" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Текст матеріалу *
+            </label>
+            <textarea id="sub-content" rows="4" required
+                      placeholder="Введіть повний текст публікації (кожен новий абзац створюватиме окремий абзац у статті)..."
+                      class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-brand-primary focus:outline-none"></textarea>
+        </div>
+
+        <!-- Завантаження файлів безпосередньо зі сторінки -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div class="p-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70">
+                <label for="sub-image-files" class="block text-xs font-bold text-slate-800 mb-1">
+                    Зображення / фотогалерея (JPG, PNG, WEBP)
+                </label>
+                <p class="text-[11px] text-slate-500 mb-2.5">
+                    Можна обрати одне головне фото або кілька фото для галереї.
+                </p>
+                <input type="file" id="sub-image-files" accept="image/*" multiple onchange="previewUploadedFiles()"
+                       class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-dark file:text-white hover:file:bg-brand-primary cursor-pointer">
+            </div>
+
+            <div class="p-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70">
+                <label for="sub-media-file" class="block text-xs font-bold text-slate-800 mb-1">
+                    Аудіо або відеофайл (MP3, WAV, MP4, WEBM)
+                </label>
+                <p class="text-[11px] text-slate-500 mb-2.5">
+                    Прикріплений файл буде доступний у плеєрі всередині статті.
+                </p>
+                <input type="file" id="sub-media-file" accept="audio/*,video/*" onchange="previewUploadedFiles()"
+                       class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-rose-100 file:text-brand-accent hover:file:bg-rose-200 cursor-pointer">
+            </div>
+        </div>
+
+        <!-- Попередній перегляд обраних файлів -->
+        <div id="uploaded-files-preview" class="hidden flex-wrap gap-2 pt-1"></div>
+
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+            <button type="button" onclick="toggleSubmissionModule()"
+                    class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                Скасувати
+            </button>
+            <button type="submit"
+                    class="px-6 py-2.5 rounded-xl bg-brand-dark hover:bg-brand-primary text-white text-sm font-semibold shadow-sm transition-colors">
+                Опублікувати на порталі
+            </button>
+        </div>
+    </form>
+</section>
+
+<script>
+    // Логіка модуля додавання матеріалів та файлів на сторінці
+    let uploadedImageItems = [];
+    let uploadedMediaFile = null;
+
+    function toggleSubmissionModule() {
+        const mod = document.getElementById('submission-module');
+        if (!mod) return;
+        mod.classList.toggle('hidden');
+        if (!mod.classList.contains('hidden')) {
+            mod.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function previewUploadedFiles() {
+        const imgInput = document.getElementById('sub-image-files');
+        const mediaInput = document.getElementById('sub-media-file');
+        const previewBox = document.getElementById('uploaded-files-preview');
+        uploadedImageItems = [];
+        uploadedMediaFile = null;
+
+        const chips = [];
+
+        if (imgInput && imgInput.files && imgInput.files.length > 0) {
+            Array.from(imgInput.files).forEach((file, idx) => {
+                const url = URL.createObjectURL(file);
+                uploadedImageItems.push({
+                    url: url,
+                    caption: `Завантажене фото #${idx + 1}: ${file.name}`
+                });
+                chips.push(`<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">🖼 ${file.name}</span>`);
+            });
+        }
+
+        if (mediaInput && mediaInput.files && mediaInput.files.length > 0) {
+            const mFile = mediaInput.files[0];
+            uploadedMediaFile = {
+                url: URL.createObjectURL(mFile),
+                name: mFile.name,
+                type: mFile.type
+            };
+            chips.push(`<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-brand-accent text-xs font-medium">🎵/🎬 ${mFile.name}</span>`);
+        }
+
+        if (chips.length > 0) {
+            previewBox.innerHTML = chips.join('');
+            previewBox.classList.remove('hidden');
+            previewBox.classList.add('flex');
+        } else {
+            previewBox.innerHTML = '';
+            previewBox.classList.add('hidden');
+            previewBox.classList.remove('flex');
+        }
+    }
+
+    function handleNewArticleSubmit(event) {
+        event.preventDefault();
+
+        const title = document.getElementById('sub-title').value.trim();
+        const author = document.getElementById('sub-author').value.trim() || 'Аріана Савчук';
+        const category = document.getElementById('sub-category').value;
+        const [format, formatIcon] = document.getElementById('sub-format').value.split('|');
+        const subtitle = document.getElementById('sub-subtitle').value.trim();
+        const rawContent = document.getElementById('sub-content').value.trim();
+
+        const paragraphs = rawContent
+            .split(/\n+/)
+            .map(p => p.trim())
+            .filter(Boolean);
+
+        const defaultImg = 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80';
+        const mainImage = uploadedImageItems.length > 0 ? uploadedImageItems[0].url : defaultImg;
+        const gallery = uploadedImageItems.length > 0
+            ? uploadedImageItems
+            : [{ url: mainImage, caption: 'Ілюстрація до матеріалу' }];
+
+        const hasAttachedVideo = uploadedMediaFile && uploadedMediaFile.type.startsWith('video/');
+        const hasAttachedAudio = uploadedMediaFile && uploadedMediaFile.type.startsWith('audio/');
+
+        const now = new Date();
+        const timeShort = now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+        const fullDate = now.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }) + `, ${timeShort}`;
+
+        const newId = Math.max(0, ...ARTICLES_DATA.map(a => a.id)) + 1;
+        const newArticle = {
+            id: newId,
+            title,
+            subtitle,
+            category,
+            format,
+            formatIcon,
+            isFeatured: false,
+            date: fullDate,
+            timeShort,
+            readTime: `${Math.max(2, Math.ceil(rawContent.length / 900))} хв читання`,
+            author,
+            authorRole: 'Автор матеріалу',
+            views: 1,
+            image: mainImage,
+            imageCaption: uploadedImageItems.length > 0 ? uploadedImageItems[0].caption : 'Матеріал додано через форму порталу',
+            gallery,
+            hasAudio: Boolean(hasAttachedAudio || formatIcon === 'audio'),
+            audioTitle: hasAttachedAudio ? `Аудіофайл: ${uploadedMediaFile.name}` : 'Аудіосупровід матеріалу',
+            audioDuration: 45,
+            customAudioUrl: hasAttachedAudio ? uploadedMediaFile.url : null,
+            hasVideo: Boolean(hasAttachedVideo || formatIcon === 'video'),
+            videoTitle: hasAttachedVideo ? `Відеофайл: ${uploadedMediaFile.name}` : 'Відеорепортаж',
+            customVideoUrl: hasAttachedVideo ? uploadedMediaFile.url : null,
+            content: paragraphs.length > 0 ? paragraphs : [subtitle]
+        };
+
+        ARTICLES_DATA.unshift(newArticle);
+
+        // Оновлюємо інтерфейс порталу
+        if (typeof renderSidebarLists === 'function') renderSidebarLists();
+        if (typeof renderPortalContent === 'function') renderPortalContent();
+
+        // Скидаємо форму й ховаємо модуль
+        document.getElementById('new-article-form').reset();
+        document.getElementById('sub-author').value = 'Аріана Савчук';
+        uploadedImageItems = [];
+        uploadedMediaFile = null;
+        const previewBox = document.getElementById('uploaded-files-preview');
+        previewBox.innerHTML = '';
+        previewBox.classList.add('hidden');
+        previewBox.classList.remove('flex');
+        document.getElementById('submission-module').classList.add('hidden');
+
+        if (typeof showToast === 'function') {
+            showToast('Матеріал додано до стрічки порталу!');
+        }
+    }
+</script>
+        <!-- РЕЖИМ 1: ГОЛОВНА СТОРІНКА / СПИСОК РУБРИКИ -->
+        <div id="portal-feed-view">
+            
+            <!-- Індикатор активного фільтру або пошуку -->
+            <div id="filter-banner" class="hidden mb-6 bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-center gap-2 text-sm">
+                    <span class="text-slate-500">Відображаються матеріали:</span>
+                    <span id="filter-label" class="font-bold text-brand-dark bg-slate-100 px-2.5 py-1 rounded-lg">Усі новини</span>
+                    <span id="filter-count" class="text-xs text-slate-400"></span>
+                </div>
+                <button onclick="resetToHome(event)" class="text-xs font-semibold text-brand-accent hover:underline">
+                    Скинути фільтри
+                </button>
+            </div>
+
+            <!-- Сітка: Основна колонка (ліворуч/центр) + Бокова панель (праворуч) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- ЛІВА ТА ЦЕНТРАЛЬНА ЧАСТИНА (8 колонок) -->
+                <div class="lg:col-span-8 space-y-8">
+                    
+                    <!-- Головна новина (Hero Section) -->
+                    <section id="hero-section" aria-label="Головна новина">
+                        <!-- Заповнюється динамічно через JS -->
+                    </section>
+
+                    <!-- Заголовок сітки новин -->
+                    <div class="flex items-center justify-between border-b-2 border-brand-dark pb-2">
+                        <h2 id="grid-heading" class="font-serif font-bold text-xl sm:text-2xl text-brand-dark">
+                            Останні публікації
+                        </h2>
+                        <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Оновлено щойно</span>
+                    </div>
+
+                    <!-- Сітка карток новин -->
+                    <section id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-label="Список матеріалів">
+                        <!-- Картки генеруються через JS -->
+                    </section>
+
+                    <!-- Повідомлення, якщо за пошуком нічого не знайдено -->
+                    <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-slate-800">Матеріалів не знайдено</h3>
+                        <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Спробуйте змінити пошуковий запит або перейдіть до іншої рубрики нашого порталу.</p>
+                        <button onclick="resetToHome(event)" class="mt-4 px-4 py-2 bg-brand-dark text-white text-sm font-medium rounded-xl hover:bg-brand-primary transition-colors">
+                            Повернутися до всіх новин
+                        </button>
+                    </div>
+                </div>
+
+                <!-- БОКОВА ПАНЕЛЬ / SIDEBAR (4 колонки) -->
+                <aside class="lg:col-span-4 space-y-6">
+                    
+                    <!-- Віджет: Аудіовипуск / Подкаст дня (Міні-плеєр у сайдбарі) -->
+                    <div class="bg-gradient-to-br from-brand-dark to-slate-800 text-white rounded-2xl p-5 shadow-md border border-slate-700">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-400">
+                                <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                                Подкаст редакції
+                            </span>
+                            <span class="text-xs text-slate-400">Випуск #14</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-base leading-snug mb-2">
+                            «Голоси міст»: як культурні ініціативи змінюють громади під час викликів
+                        </h3>
+                        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                            Спеціальний аудіорепортаж з коментарями урбаністів, волонтерів та істориків.
+                        </p>
+                        
+                        <!-- Вбудований компактний аудіоконтролер -->
+                        <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-700/80">
+                            <div class="flex items-center gap-3">
+                                <button id="sidebar-play-btn" onclick="toggleAudio('sidebar')" class="w-10 h-10 rounded-full bg-brand-accent hover:bg-rose-600 text-white flex items-center justify-center shrink-0 transition-transform active:scale-95 shadow" aria-label="Відтворити подкаст">
+                                    <svg id="sidebar-play-icon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                                </button>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                                        <span id="sidebar-audio-status">Натисніть для прослуховування</span>
+                                        <span id="sidebar-audio-time">00:00 / 00:45</span>
+                                    </div>
+                                    <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                        <div id="sidebar-audio-progress" class="bg-brand-accent h-full w-0 transition-all duration-150"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="openArticle(2)" class="mt-3 w-full text-center text-xs font-semibold text-slate-300 hover:text-white py-1.5 transition-colors">
+                            Відкрити повний текст та розшифровку →
+                        </button>
+                    </div>
+
+                    <!-- Хронологічна стрічка новин -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <h3 class="font-serif font-bold text-lg text-brand-dark flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+                                Стрічка новин
+                            </h3>
+                            <span class="text-xs text-slate-400">Сьогодні</span>
+                        </div>
+                        <div id="news-ticker-list" class="space-y-4 divide-y divide-slate-100">
+                            <!-- Генерується через JS -->
+                        </div>
+                    </div>
+
+                    <!-- Блок «Популярне за тиждень» -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-serif font-bold text-lg text-brand-dark border-b border-slate-100 pb-3 mb-4">
+                            Найбільше читають
+                        </h3>
+                        <ol id="popular-list" class="space-y-3.5">
+                            <!-- Генерується через JS -->
+                        </ol>
+                    </div>
+
+                </aside>
+            </div>
+        </div>
+
+        <!-- ==================== РЕЖИМ 2: ПОВНОЦІННИЙ ПЕРЕГЛЯД МАТЕРІАЛУ ==================== -->
+        <article id="article-reader-view" class="hidden max-w-4xl mx-auto">
+            <!-- Верхня навігаційна панель статті -->
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                <button onclick="closeArticle()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    Назад до стрічки
+                </button>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-slate-500 hidden sm:inline">Поділитися матеріалом:</span>
+                    <button onclick="copyArticleLink()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span id="copy-link-text">Скопіювати посилання</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Тіло статті -->
+            <div id="article-content-container" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Заповнюється динамічно при кліку на новину -->
+            </div>
+
+            <!-- Схожі матеріали внизу статті -->
+            <div class="mt-10">
+                <h3 class="font-serif font-bold text-xl text-brand-dark mb-4">Читайте також у цій темі</h3>
+                <div id="related-articles" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Генерується динамічно -->
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- ==================== ПІДВАЛ САЙТУ (FOOTER) ==================== -->
+    <footer class="bg-brand-dark text-slate-300 mt-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-brand-accent text-white flex items-center justify-center font-serif font-black text-base">
+                            МП
+                        </div>
+                        <span class="font-serif font-black text-xl text-white tracking-tight">
+                            МЕДІА<span class="text-rose-400">ПРОСТІР</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Вітаємо вас на нашому інтерактивному сучасному новинному порталі. Автором та засновником нашого порталу є студентка Аріана Савчук.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Рубрики</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><button onclick="selectCategory('all'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-white transition-colors">Усі новини</button></li>
+                        <li><button onclick="selectCategory('Суспільство'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-white transition-colors">Суспільство</button></li>
+                        <li><button onclick="selectCategory('Культура та медіа'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-white transition-colors">Культура та медіа</button></li>
+                        <li><button onclick="selectCategory('Технології'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-white transition-colors">Технології</button></li>
+                        <li><button onclick="selectCategory('Подкасти та аудіо'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-white transition-colors">Подкасти та аудіо</button></li>
+                        <li><button onclick="selectCategory('Відеорепортажі'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-white transition-colors">Відеорепортажі</button></li>
+<li><button 
+onclick="selectCategory('Колонка Аріани'); 
+window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-white transition-colors">Колонка Аріани</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Редакційні стандарти</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Усі матеріали структуровані за стандартами якісної журналістики: перевірка джерел, баланс думок та мультимедійна подача інформації.
+Редакція не несе відповідальності за якість авторських текстів та не завжди поділяє думки авторів.
+                    </p>
+                    <button onclick="openAboutModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors border border-slate-700">
+                        Детальніше про проєкт
+                    </button>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+<div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+    <a href="https://t.me/mediaprostirportal" target="_blank" rel="noopener noreferrer"
+       class="inline-flex items-center gap-2.5 text-sm text-slate-300 hover:text-white transition-colors group">
+        <span class="w-8 h-8 rounded-full overflow-hidden border border-slate-700 bg-slate-900 flex items-center justify-center shrink-0 group-hover:border-sky-400 transition-colors">
+            <img src="Телеграм лого1.jfif" alt="Telegram МЕДІАПРОСТІР"
+                 onerror="this.outerHTML='<svg class=\'w-4 h-4 text-sky-400\' fill=\'currentColor\' viewBox=\'0 0 24 24\'><path d=\'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z\'/></svg>';"
+                 class="w-full h-full object-cover">
+        </span>
+        <div>
+            <div class="font-semibold text-white group-hover:text-sky-400 transition-colors">t.me/mediaprostirportal</div>
+            <div class="text-[11px] text-slate-400">Оперативні новини в Telegram</div>
+        </div>
+    </a>
+</div>
+                <p>© 2026 МЕДІАПРОСТІР. Інтерактивний сучасний інформаційний новинний портал.</p>
+                <p>Створено за підтримки та авторства Аріани Савчук.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО «ПРО ПРОЄКТ» ==================== -->
+    <div id="about-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fade-in">
+            <button onclick="closeAboutModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors" aria-label="Закрити">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="inline-block px-3 py-1 rounded-full bg-rose-50 text-brand-accent text-xs font-bold uppercase tracking-wider mb-3">
+                Контактна інформація
+            </div>
+            <h2 class="font-serif font-black text-2xl text-brand-dark mb-3">
+                Про портал «МЕДІАПРОСТІР»
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Цей сайт розроблено як інтерактивний портал сучасного українського онлайн-медіа. Він демонструє, як поєднуються класична текстова журналістика та сучасні мультимедійні формати.Наша редакція завжи готова підтримувати взаємну комунікацію. з метою забезпечення публікації якісних матеріалів на сайті ви можете зконтактувати з головним редактором Аріаною Савчук за контактним номером телефону: +38097404447
+            </p>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2 text-xs text-slate-700 mb-6">
+                <div class="font-bold text-brand-dark text-sm mb-1">Що можна побачити на сайті:</div>
+                <p>• <strong>Миттєве перемикання рубрик</strong> у верхньому меню без перезавантаження сторінки.</p>
+                <p>• <strong>Живий пошук</strong> за заголовками, текстом, тегами та іменами авторів.</p>
+                <p>• <strong>Повноцінне читання матеріалів</strong> із вбудованими фотогалереями.</p>
+                <p>• <strong>Робочий аудіоплеєр</strong> (із синтезованим звуковим супроводом у реальному часі) та <strong>відеоплеєр</strong> для репортажів.</p>
+            </div>
+            <button onclick="closeAboutModal()" class="w-full py-2.5 rounded-xl bg-brand-dark hover:bg-brand-primary text-white font-semibold text-sm transition-colors">
+                Зрозуміло, перейти до новин
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== ПОВІДОМЛЕННЯ (TOAST) ==================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brand-dark text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 border border-slate-700">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span id="toast-message">Посилання скопійовано!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ЛОГІКА ПОРТАЛУ ==================== -->
+    <script>
+        // 1. БАЗА ДАНИХ МАТЕРІАЛІВ ПОРТАЛУ
+        const ARTICLES_DATA = [
+            {
+                id: 8,
+                title: "Інклюзивність у Viktoria Gardens",
+                subtitle: "Огляд безбар’єрного простору найбільшого торгово-розважального центру Львова: зручна навігація, ліфти, санвузли та комфорт для кожного відвідувача.",
+                category: "Відеорепортажі",
+                format: "Відеорепортаж",
+                formatIcon: "video",
+                isFeatured: false,
+                date: "6 грудня 2026, 22:30",
+                timeShort: "Сьогодні",
+                readTime: "3 хв читання + відео",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 420,
+                image: "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1200&q=80",
+                imageCaption: "Інклюзивність у Viktoria Gardens. Відеорепортаж Аріани Савчук",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Інклюзивність у Viktoria Gardens."
+                    }
+                ],
+                hasAudio: false,
+                hasVideo: true,
+                videoTitle: "Інклюзивність у Viktoria Gardens",
+                customVideoUrl: "https://firebasestorage.googleapis.com/v0/b/mediaprostir-52795.firebasestorage.app/o/%D0%93%D0%B0%D1%80%D0%B4%D0%B5%D0%BD%D1%812.mp4?alt=media&token=064f96a0-7b46-4b15-b3b9-7358f512b3ba",
+                content: [
+                    "Viktoria Gardens — один із наймасштабніших і найпопулярніших торгово-розважальних центрів Львова, куди щодня приходять тисячі людей. Під час візиту я звернула увагу на те, наскільки продумано тут організовано простір із погляду доступності та практичності.",
+                    "Широкі прохідні галереї без порогів і перепадів висот, зручні місткі ліфти з дублюванням поверхів, зрозуміла навігація та спеціально обладнані інклюзивні вбиральні дозволяють вільно пересуватися як людям на кріслах колісних, так і батькам із дитячими візочками чи людям старшого віку.",
+                    "Саме такі повсякденні деталі формують справжню культуру безбар’єрності: коли публічний простір однаково зручний, безпечний і відкритий для кожного відвідувача без винятку."
+                ]
+            },
+            {
+                id: 10,
+                title: "«Журналістиці неможливо навчитися лише з підручників»: Орест Маєвський про зустрічі з відомими людьми та студентські медіапроєкти",
+                subtitle: "Розмова з куратором групи та ініціатором медіазустрічей про запрошення відомих спікерів, роботу студентів у ролі інтерв’юерів і терміни подачі заявок на наступний ефір.",
+                category: "Суспільство",
+                format: "Інтерв'ю",
+                formatIcon: "article",
+                isFeatured: false,
+                date: "6 грудня 2026, 23:39",
+                timeShort: "Сьогодні",
+                readTime: "7 хв читання",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 510,
+                image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+                imageCaption: "Університетські медіазустрічі та студентські проєкти. Інтерв’ю Аріани Савчук",
+                inlinePhotoAfter: {
+                    afterPhrase: "буде незабаром теж на Вашому Медіапорталі",
+                    url: "https://firebasestorage.googleapis.com/v0/b/mediaprostir-52795.firebasestorage.app/o/photo_2026-12-06_23-19-52.jpg?alt=media&token=77266d20-6a52-4125-ac5a-33ab3d83fe63",
+                    caption: "Зустріч із гостями та робота студентської медіакоманди."
+                },
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Університетські медіазустрічі та студентські проєкти."
+                    },
+                    {
+                        url: "https://firebasestorage.googleapis.com/v0/b/mediaprostir-52795.firebasestorage.app/o/photo_2026-12-06_23-19-52.jpg?alt=media&token=77266d20-6a52-4125-ac5a-33ab3d83fe63",
+                        caption: "Зустріч із гостями та робота студентської медіакоманди."
+                    }
+                ],
+                hasAudio: false,
+                hasVideo: false,
+                content: [
+                    "Як залучити до університетської аудиторії відомих режисерів та акторів, що потрібно першокурснику, аби сісти в крісло інтерв’юера, та коли чекати на наступного зіркового гостя? Про лаштунки позанавчальних проєктів ми поговорили з куратором нашої групи та ініціатором медіазустрічей Орестом Маєвським.",
+                    "— Пане Оресте, ви активно розвиваєте в університеті студентські ініціативи, регулярно запрошуєте відомих людей і даєте нам можливість брати в них інтерв’ю. З чого почалася ця ідея і як вам вдається залучати настільки популярних спікерів, як-от Ахтем Сеітаблаєв?",
+                    "— Усе почалося з простого спостереження: між теорією в аудиторії та реальною роботою в кадрі чи біля мікрофона існує прірва, яку неможливо подолати самими лише конспектами. Хотілося створити для студентів безпечний, але максимально наближений до реальності майданчик, де вони могли б «набити руку».",
+                    "Щодо залучення спікерів, тут немає жодної магії — працює щирість і правильна аргументація. Відомі люди, як-от Ахтем Сеітаблаєв, дуже відкриті до молоді, коли бачать, що це не «галочка» для звіту, а жива, зацікавлена аудиторія майбутніх медійників. Коли ти пишеш гостю напряму, пояснюєш, чому його досвід важливий саме для цих студентів у цей час, більшість із радістю погоджується, попри шалений графік.",
+                    "— Чому ви вирішили витрачати власний час і зусилля на організацію таких зустрічей поза межами звичайної навчальної програми?",
+                    "— Бо я переконаний, що сучасний викладач і куратор — це не просто людина, яка вичитує лекції за розкладом, а передусім ментор і провідник у професію. Мені важливо, щоб після закінчення університету ви мали не лише диплом, а й реальне портфоліо, впевненість у собі та корисні контакти. Коли бачиш, як у студентів загоряються очі після вдалого ефіру чи гострого запитання, на яке гість замислюється перед відповіддю — розумієш, що всі витрачені вечори на переговори того варті.",
+                    "— Ви пропонуєте студентам самим пробувати себе в ролі інтерв’юерів під час таких зустрічей. Які навички чи підготовку ви найбільше цінуєте у тих, хто хоче долучитися до цього процесу?",
+                    "— Найбільше ціную не ідеально поставлений голос — це приходить із досвідом, — а глибоку підготовку та щиру цікавість. Якщо студент перед зустріччю не полінувався переглянути фільми чи інтерв’ю гостя, знає його біографію, болючі точки та контекст, розмова одразу виходить на інший рівень. Мені важливо бачити, що ви не просто читаєте заготовлені запитання з папірця, а вмієте слухати співрозмовника, вчасно підхопити його думку і поставити влучне уточнення. І, звісно, відповідальність: якщо взявся за підготовку — доводиш справу до кінця.",
+                    "— Запрошення публічних осіб завжди потребує серйозної підготовки. З якими найцікавішими або найскладнішими моментами ви стикаєтеся під час домовленостей із гостями?",
+                    "— Найскладніше — це, безперечно, логістика та таймінг. Особливо зараз, коли багато відомих митців, як той же Ахтем Сеітаблаєв, поєднують творчість із військовою службою, волонтерством чи постійними відрядженнями. Іноді зустріч доводиться переносити в останній момент або узгоджувати графік буквально по хвилинах.",
+                    "А найцікавіше — це момент, коли офіційний тон переговорів зникає, і гість сам починає пропонувати ідеї, як зробити зустріч крутішою. Часто спікери настільки захоплюються дискусією зі студентами, що замість запланованої години ми спілкуємося дві, і ніхто не хоче розходитися. Якщо ось Ви Аріано згадали за Ахтема Сеітаблаєва, то якраз на цій зустрічі він, завдяки приємному спілкуванню заспойлерив дуже сильно свій наступний проєкт та про що він буде і хто з відомих лвівських «персон» так назвемо написав уже сценарій до нового фільму. До речі як Ви й знаєте, ексклюзивне інтерв’ю вдалося успішно провести Вашій колезі по групі Христині Ткачук, а саму відеозйомку проводила ще одна колега Марта Тарасюк. Окремий матеріал буде незабаром теж на Вашому Медіапорталі.",
+                    "— Як розподіляється відповідальність під час підготовки таких заходів — чи все тримається виключно на вашій ініціативі, чи вже сформувалася команда студентів, яка допомагає з організацією та зйомками?",
+                    "— На старті, звісно, більшість організаційних процесів доводилося тягнути самотужки, щоб задати темп і показати, як це працює. Але зараз я з гордістю можу сказати, що навколо цих проєктів формується класне ядро ініціативних студентів. Хтось бере на себе зйомку та світло, хтось відповідає за монтаж, фотофіксацію, написання анонсів чи модерацію в залі. Моє завдання як куратора — задати вектор, допомогти з контактами та підстрахувати у складних моментах, а далі ви вже працюєте як справжня редакція.",
+                    "— Де охочі студенти та абітурієнти можуть подивитися результати попередніх ініціатив — записи інтерв’ю, фотозвіти або анонси майбутніх проєктів?",
+                    "— Усі наші напрацювання ми намагаємося акумулювати у відкритому доступі, щоб це працювало як на ваш імідж, так і на репутацію факультету. Записи інтерв’ю, бекстейджі, фотозвіти та анонси регулярно з’являються на офіційних сторінках нашого факультету та університету в соцмережах (Instagram, Telegram, YouTube), а також на наших студентських медіамайданчиках і порталах, де ви публікуєте свої матеріали. Приміром газета «МоЖу», інтернет сайт «КІТ», телебачення «FranroТВ». Там кожен може зайти, подивитися, як це відбувається, і оцінити рівень робіт своїх колег. Тепер у нас буде і Ваш МЕДІАПРОСТІР як майданчик для таких публікацій і це просто чудово.",
+                    "— Як звичайний студент із нашої групи може потрапити до вашої команди організаторів або запропонувати свого кандидата для наступного інтерв’ю?",
+                    "— Двері абсолютно відкриті, жодних складних кастингів немає. Достатньо просто підійти до мене після пари або написати в наш груповий чат і сказати: «Я хочу спробувати». Можна обрати будь-яку роль — від роботи в кадрі до монтажу чи пошуку фактажу. Якщо у вас є ідея, кого саме ви хотіли б запросити, сформулюйте коротко: хто ця людина, чим вона цікава нашій аудиторії і які 3–5 головних запитань ви б їй поставили. Якщо ідея крута — ми разом продумаємо, як вийти на цього спікера.",
+                    "— Коли відбудеться наступна зустріч із відомим гостем і до якої дати студентам варто подати свої заявки чи запитання для нього? Назвіть, будь ласка, конкретні терміни.",
+                    "— Наступну велику зустріч ми плануємо провести вже найближчим часом — орієнтовно наприкінці цього місяця (або в першій половині наступного навчального тижня, точну дату й ім’я гостя ми зафіксуємо в анонсі за кілька днів). Щоб ми встигли якісно сформувати сценарій і відібрати найкращі теми, я прошу всіх охочих із нашої групи надіслати свої пропозиції та варіанти запитань до п’ятниці, 11 грудня, включно. Це крайній термін, щоб потрапити до основної команди інтерв’юерів на цей ефір.",
+                    "— Чи ми з вами нічого не забули з важливого про можливості, які зараз відкриті для нашої групи завдяки вашим ініціативам?",
+                    "— Мабуть, додам лише одне: не бійтеся помилятися. Студентські роки — це єдиний час у професії, коли право на помилку є частиною навчання, а не приводом для звільнення. Кожен записаний вами синхрон, кожне інтерв’ю чи змонтований ролик — це цеглинка у ваш майбутній успіх. Користуйтеся цими можливостями на повну, пропонуйте сміливі ідеї, а я як куратор завжди підтримаю вашу ініціативу."
+]
+            },
+            {
+                id: 11,
+                title: "«Журналістиці неможливо навчитися лише з підручників»: Орест Маєвський про зустрічі з відомими людьми та студентські медіапроєкти",
+                subtitle: "Авторська розмова Аріани Савчук із куратором групи про позанавчальні медіазустрічі, командну роботу студентів і підготовку до наступного ефіру.",
+                category: "Колонка Аріани",
+                format: "Інтерв'ю",
+                formatIcon: "article",
+                isFeatured: false,
+                date: "6 грудня 2026, 23:39",
+                timeShort: "Сьогодні",
+                readTime: "7 хв читання",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 495,
+                image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+                imageCaption: "Університетські медіазустрічі та студентські проєкти. Інтерв’ю Аріани Савчук",
+                inlinePhotoAfter: {
+                    afterPhrase: "буде незабаром теж на Вашому Медіапорталі",
+                    url: "https://firebasestorage.googleapis.com/v0/b/mediaprostir-52795.firebasestorage.app/o/photo_2026-12-06_23-19-52.jpg?alt=media&token=77266d20-6a52-4125-ac5a-33ab3d83fe63",
+                    caption: "Зустріч із гостями та робота студентської медіакоманди."
+                },
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Університетські медіазустрічі та студентські проєкти."
+                    },
+                    {
+                        url: "https://firebasestorage.googleapis.com/v0/b/mediaprostir-52795.firebasestorage.app/o/photo_2026-12-06_23-19-52.jpg?alt=media&token=77266d20-6a52-4125-ac5a-33ab3d83fe63",
+                        caption: "Зустріч із гостями та робота студентської медіакоманди."
+                    }
+                ],
+                hasAudio: false,
+                hasVideo: false,
+                content: [
+                    "Як залучити до університетської аудиторії відомих режисерів та акторів, що потрібно першокурснику, аби сісти в крісло інтерв’юера, та коли чекати на наступного зіркового гостя? Про лаштунки позанавчальних проєктів ми поговорили з куратором нашої групи та ініціатором медіазустрічей Орестом Маєвським.",
+                    "— Пане Оресте, ви активно розвиваєте в університеті студентські ініціативи, регулярно запрошуєте відомих людей і даєте нам можливість брати в них інтерв’ю. З чого почалася ця ідея і як вам вдається залучати настільки популярних спікерів, як-от Ахтем Сеітаблаєв?",
+                    "— Усе почалося з простого спостереження: між теорією в аудиторії та реальною роботою в кадрі чи біля мікрофона існує прірва, яку неможливо подолати самими лише конспектами. Хотілося створити для студентів безпечний, але максимально наближений до реальності майданчик, де вони могли б «набити руку».",
+                    "Щодо залучення спікерів, тут немає жодної магії — працює щирість і правильна аргументація. Відомі люди, як-от Ахтем Сеітаблаєв, дуже відкриті до молоді, коли бачать, що це не «галочка» для звіту, а жива, зацікавлена аудиторія майбутніх медійників. Коли ти пишеш гостю напряму, пояснюєш, чому його досвід важливий саме для цих студентів у цей час, більшість із радістю погоджується, попри шалений графік.",
+                    "— Чому ви вирішили витрачати власний час і зусилля на організацію таких зустрічей поза межами звичайної навчальної програми?",
+                    "— Бо я переконаний, що сучасний викладач і куратор — це не просто людина, яка вичитує лекції за розкладом, а передусім ментор і провідник у професію. Мені важливо, щоб після закінчення університету ви мали не лише диплом, а й реальне портфоліо, впевненість у собі та корисні контакти. Коли бачиш, як у студентів загоряються очі після вдалого ефіру чи гострого запитання, на яке гість замислюється перед відповіддю — розумієш, що всі витрачені вечори на переговори того варті.",
+                    "— Ви пропонуєте студентам самим пробувати себе в ролі інтерв’юерів під час таких зустрічей. Які навички чи підготовку ви найбільше цінуєте у тих, хто хоче долучитися до цього процесу?",
+                    "— Найбільше ціную не ідеально поставлений голос — це приходить із досвідом, — а глибоку підготовку та щиру цікавість. Якщо студент перед зустріччю не полінувався переглянути фільми чи інтерв’ю гостя, знає його біографію, болючі точки та контекст, розмова одразу виходить на інший рівень. Мені важливо бачити, що ви не просто читаєте заготовлені запитання з папірця, а вмієте слухати співрозмовника, вчасно підхопити його думку і поставити влучне уточнення. І, звісно, відповідальність: якщо взявся за підготовку — доводиш справу до кінця.",
+                    "— Запрошення публічних осіб завжди потребує серйозної підготовки. З якими найцікавішими або найскладнішими моментами ви стикаєтеся під час домовленостей із гостями?",
+                    "— Найскладніше — це, безперечно, логістика та таймінг. Особливо зараз, коли багато відомих митців, як той же Ахтем Сеітаблаєв, поєднують творчість із військовою службою, волонтерством чи постійними відрядженнями. Іноді зустріч доводиться переносити в останній момент або узгоджувати графік буквально по хвилинах.",
+                    "А найцікавіше — це момент, коли офіційний тон переговорів зникає, і гість сам починає пропонувати ідеї, як зробити зустріч крутішою. Часто спікери настільки захоплюються дискусією зі студентами, що замість запланованої години ми спілкуємося дві, і ніхто не хоче розходитися. Якщо ось Ви Аріано згадали за Ахтема Сеітаблаєва, то якраз на цій зустрічі він, завдяки приємному спілкуванню заспойлерив дуже сильно свій наступний проєкт та про що він буде і хто з відомих лвівських «персон» так назвемо написав уже сценарій до нового фільму. До речі як Ви й знаєте, ексклюзивне інтерв’ю вдалося успішно провести Вашій колезі по групі Христині Ткачук, а саму відеозйомку проводила ще одна колега Марта Тарасюк. Окремий матеріал буде незабаром теж на Вашому Медіапорталі.",
+                    "— Як розподіляється відповідальність під час підготовки таких заходів — чи все тримається виключно на вашій ініціативі, чи вже сформувалася команда студентів, яка допомагає з організацією та зйомками?",
+                    "— На старті, звісно, більшість організаційних процесів доводилося тягнути самотужки, щоб задати темп і показати, як це працює. Але зараз я з гордістю можу сказати, що навколо цих проєктів формується класне ядро ініціативних студентів. Хтось бере на себе зйомку та світло, хтось відповідає за монтаж, фотофіксацію, написання анонсів чи модерацію в залі. Моє завдання як куратора — задати вектор, допомогти з контактами та підстрахувати у складних моментах, а далі ви вже працюєте як справжня редакція.",
+                    "— Де охочі студенти та абітурієнти можуть подивитися результати попередніх ініціатив — записи інтерв’ю, фотозвіти або анонси майбутніх проєктів?",
+                    "— Усі наші напрацювання ми намагаємося акумулювати у відкритому доступі, щоб це працювало як на ваш імідж, так і на репутацію факультету. Записи інтерв’ю, бекстейджі, фотозвіти та анонси регулярно з’являються на офіційних сторінках нашого факультету та університету в соцмережах (Instagram, Telegram, YouTube), а також на наших студентських медіамайданчиках і порталах, де ви публікуєте свої матеріали. Приміром газета «МоЖу», інтернет сайт «КІТ», телебачення «FranroТВ». Там кожен може зайти, подивитися, як це відбувається, і оцінити рівень робіт своїх колег. Тепер у нас буде і Ваш МЕДІАПРОСТІР як майданчик для таких публікацій і це просто чудово.",
+                    "— Як звичайний студент із нашої групи може потрапити до вашої команди організаторів або запропонувати свого кандидата для наступного інтерв’ю?",
+                    "— Двері абсолютно відкриті, жодних складних кастингів немає. Достатньо просто підійти до мене після пари або написати в наш груповий чат і сказати: «Я хочу спробувати». Можна обрати будь-яку роль — від роботи в кадрі до монтажу чи пошуку фактажу. Якщо у вас є ідея, кого саме ви хотіли б запросити, сформулюйте коротко: хто ця людина, чим вона цікава нашій аудиторії і які 3–5 головних запитань ви б їй поставили. Якщо ідея крута — ми разом продумаємо, як вийти на цього спікера.",
+                    "— Коли відбудеться наступна зустріч із відомим гостем і до якої дати студентам варто подати свої заявки чи запитання для нього? Назвіть, будь ласка, конкретні терміни.",
+                    "— Наступну велику зустріч ми плануємо провести вже найближчим часом — орієнтовно наприкінці цього місяця (або в першій половині наступного навчального тижня, точну дату й ім’я гостя ми зафіксуємо в анонсі за кілька днів). Щоб ми встигли якісно сформувати сценарій і відібрати найкращі теми, я прошу всіх охочих із нашої групи надіслати свої пропозиції та варіанти запитань до п’ятниці, 11 грудня, включно. Це крайній термін, щоб потрапити до основної команди інтерв’юерів на цей ефір.",
+                    "— Чи ми з вами нічого не забули з важливого про можливості, які зараз відкриті для нашої групи завдяки вашим ініціативам?",
+                    "— Мабуть, додам лише одне: не бійтеся помилятися. Студентські роки — це єдиний час у професії, коли право на помилку є частиною навчання, а не приводом для звільнення. Кожен записаний вами синхрон, кожне інтерв’ю чи змонтований ролик — це цеглинка у ваш майбутній успіх. Користуйтеся цими можливостями на повну, пропонуйте сміливі ідеї, а я як куратор завжди підтримаю вашу ініціативу."
+]
+            },
+            {
+                id: 9,
+                title: "Інклюзивність у Viktoria Gardens",
+                subtitle: "Авторський погляд на те, як сучасний львівський мол поєднує масштаб, повсякденну зручність і реальну турботу про безбар’єрність.",
+                category: "Колонка Аріани",
+                format: "Відеорепортаж",
+                formatIcon: "video",
+                isFeatured: false,
+                date: "6 грудня 2026, 22:30",
+                timeShort: "Сьогодні",
+                readTime: "3 хв читання + відео",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 390,
+                image: "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1200&q=80",
+                imageCaption: "Інклюзивність у Viktoria Gardens. Авторський відеоматеріал Аріани Савчук",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Інклюзивність у Viktoria Gardens."
+                    }
+                ],
+                hasAudio: false,
+                hasVideo: true,
+                videoTitle: "Інклюзивність у Viktoria Gardens",
+                customVideoUrl: "https://firebasestorage.googleapis.com/v0/b/mediaprostir-52795.firebasestorage.app/o/%D0%93%D0%B0%D1%80%D0%B4%D0%B5%D0%BD%D1%812.mp4?alt=media&token=064f96a0-7b46-4b15-b3b9-7358f512b3ba",
+                content: [
+                    "Для мене справжня інклюзивність починається не з гучних заяв, а з того, наскільки комфортно людина почувається у звичайному міському просторі. Viktoria Gardens — це великий сучасний мол, який приємно дивує своєю продуманістю та практичністю.",
+                    "Тут легко орієнтуватися, є плавні заїзди, просторі коридори, доступні ліфти, зони відпочинку та спеціально пристосовані санвузли. Усе це працює на головну мету — щоб кожен відвідувач міг спокійно вирішити свої справи, відпочити чи провести час із родиною без зайвих перешкод.",
+                    "У цьому короткому відео я ділюся своїми спостереженнями про те, як виглядає практична безбар’єрність у сучасному торговому центрі."
+                ]
+            },
+            {
+                id: 7,
+                title: "Місяць тиші, який здавався вічністю",
+                subtitle: "Є речі, до яких неможливо підготуватися. Особиста історія про день мобілізації батька, місяць невідомості без зв’язку та найцінніший телефонний дзвінок.",
+                category: "Колонка Аріани",
+                format: "Стаття",
+                formatIcon: "article",
+                isFeatured: true,
+                date: "6 грудня 2026, 20:00",
+                timeShort: "Сьогодні",
+                readTime: "7 хв читання",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 2540,
+                image: "https://raw.githubusercontent.com/Becherovka237/mediaprostir/49a784c60643c667c83f29f6fee2836b5f371671/photo_2026-12-06_19-39-18.jpg",
+                imageCaption: "Особиста історія з рубрики «Колонка Аріани». Фото: Медіапростір",
+                gallery: [
+                    {
+                        url: "https://raw.githubusercontent.com/Becherovka237/mediaprostir/49a784c60643c667c83f29f6fee2836b5f371671/photo_2026-12-06_19-39-18.jpg",
+                        caption: "Особиста історія з рубрики «Колонка Аріани»."
+                    }
+                ],
+                hasAudio: false,
+                hasVideo: false,
+                content: [
+                    "Є речі, до яких неможливо підготуватися. Можна скільки завгодно читати новини, дивитися сюжети про війну, чути чужі історії, але зовсім інше..коли війна приходить у твою сім’ю. Коли одного дня ти розумієш, що людина, яка завжди була поруч, тепер буде далеко, у небезпеці, а ти нічим не зможеш їй допомогти.",
+                    "Я добре пам’ятаю день, коли мобілізували мого батька. Напевно, саме тоді війна для мене перестала бути лише тим, що відбувається десь на фронті. Вона стала чимось дуже особистим.",
+                    "До цього я розуміла, що війна триває, що українські військові щодня ризикують своїм життям, що багато родин чекають на своїх рідних. Але коли це торкнулося мого тата, усе відчувалося зовсім інакше. Мені було важко усвідомити, що тепер він не просто піде у справах і ввечері повернеться додому. Він їде туди, звідки не завжди можна повернутися.",
+                    "Я пам’ятаю свої відчуття того дня. Було багато думок, але жодна з них не давала спокою. Хотілося, щоб усе це виявилося непорозумінням, щоб хтось сказав, що нічого не зміниться і тато залишиться вдома. Але реальність була іншою. Його мобілізували, і відтоді наше життя вже не могло бути таким, як раніше.",
+                    "Найважчим для мене став не лише сам момент прощання, а те, що відбувалося після нього.",
+                    "Приблизно місяць я взагалі не мала з батьком зв’язку. Він перебував на позиціях, в окопах, і можливості нормально спілкуватися з рідними не було. Не було звичного телефонного дзвінка, короткого повідомлення чи навіть простого «у мене все добре». Була лише тиша.",
+                    "І, мабуть, саме ця тиша була найстрашнішою.",
+                    "Здавалося б, місяць — це не так багато. У звичайному житті він минає непомітно: навчання, домашні справи, зустрічі, розмови. Але коли ти чекаєш на звістку від найближчої людини, час починає йти зовсім по-іншому. Один день може здаватися цілим тижнем, а кожен звук телефону змушує завмирати.",
+                    "Я постійно думала про тата. Де він зараз? Чи тепло йому? Чи має що їсти? Чи може хоча б трохи поспати? Чи все з ним добре? Найважче було те, що на жодне із цих запитань я не могла отримати відповіді.",
+                    "Я не знала, куди подіти себе. Намагалася займатися звичайними справами, відволікатися, спілкуватися з людьми, але думками все одно поверталася до одного й того самого. Навіть коли навколо відбувалося щось звичайне, я не могла повністю бути присутньою в цьому моменті. Наче частина мене постійно залишалася десь там, разом із батьком.",
+                    "Особливо важко було дивитися на сім’ї, у яких рідні були поруч. Тоді починаєш цінувати речі, які раніше здавалися абсолютно звичайними. Наприклад, можливість просто зайти до тата в кімнату, запитати щось, почути його голос або розповісти, як минув день. Раніше я навіть не замислювалася, наскільки важливими можуть бути такі дрібниці.",
+                    "Іноді я ловила себе на думці, що просто хочу почути його голос. Навіть не обов’язково говорити про щось важливе. Хотілося почути звичайне «привіт», запитати, як він, розповісти щось із повсякденного життя. Хотілося хоча б на кілька хвилин відчути, що все ще є зв’язок із тим життям, яке було до його мобілізації.",
+                    "Минув приблизно місяць. І одного дня сталося те, чого я так довго чекала.",
+                    "У батька якимось чином з’явилася можливість дістати простий кнопковий телефон і зв’язатися з нами. Зараз це може здатися дрібницею, але для мене той телефон був набагато ціннішим за будь-який сучасний смартфон. Він означав, що тато живий, що він може говорити, що я нарешті почую його.",
+                    "Коли ми зв’язалися, важко передати словами, що я відчувала. Після стількох днів невідомості навіть коротка розмова здавалася чимось неймовірним. Хотілося запитати про все одразу, розповісти про кожен день, який минув без нього, але водночас бракувало слів.",
+                    "Я вже не пам’ятаю всіх подробиць тієї розмови, але дуже добре пам’ятаю саме відчуття. Це було полегшення, змішане зі страхом і хвилюванням. З одного боку, я нарешті почула батька. З іншого — розуміла, що цей дзвінок не означає, що небезпека минула. Він усе ще там, на війні, а я все ще тут, далеко від нього, і нічого не можу змінити.",
+                    "Після тієї розмови я ще довго думала про те, наскільки сильно може змінити людину звичайний телефонний дзвінок. Для когось це просто кілька хвилин спілкування, а для когось — цілий місяць очікування, страху та надії, який нарешті закінчився хоча б на мить.",
+                    "Я не можу сказати, що після цього стало легко. Страх нікуди не зник. Я й далі хвилювалася, чекала на можливість знову почути його голос і дуже хотіла, щоб він повернувся додому. Але тепер у мене принаймні було підтвердження, що з ним можна зв’язатися і що він пам’ятає про нас так само, як ми пам’ятаємо про нього.",
+                    "Цей період навчив мене інакше дивитися на багато речей. Раніше я могла не відповісти на дзвінок, відкласти розмову на потім або не надати значення звичайному запитанню «як ти?». Тепер я розумію, що іноді саме такі прості речі стають найважливішими. Бо ніхто не знає, коли матиме наступну можливість сказати близькій людині щось хороше.",
+                    "Я пишу про цю історію не для того, щоб викликати жалість. Я хочу показати інший бік війни — той, який не завжди потрапляє в новини. Ми часто бачимо військових на передовій, читаємо про бойові дії, втрати, звільнені території. Але за кожним військовим є сім’я, яка чекає. Є діти, які сумують за батьками, дружини, які чекають на чоловіків, матері, які щодня хвилюються за своїх синів.",
+                    "Іноді війна для тих, хто чекає вдома, — це не гучні вибухи, а звичайний день, у якому ти знову і знову перевіряєш телефон. Це страх перед невідомістю, незручне мовчання під час сімейних розмов і постійне бажання почути лише одне: «У мене все добре».",
+                    "Мій тато тоді був в окопах, а я була вдома. Ми перебували в зовсім різних умовах, але нас об’єднувало одне — ми хотіли знати, що з нами все гаразд.",
+                    "Я досі пам’ятаю той місяць без зв’язку. І, мабуть, ніколи не забуду відчуття, коли після такої довгої тиші нарешті почула його голос.",
+                    "Тепер я точно знаю: іноді найбільше щастя — це не великі події, не подарунки й не особливі слова. Це просто можливість почути рідну людину, знати, що вона жива, і чекати того дня, коли більше не доведеться чекати дзвінка, а можна буде просто обійняти її вдома."
+]
+            },
+            {
+                id: 1,
+                title: "У Львові відкрили лабораторію дата-журналістики та медіааналітики нового покоління",
+                subtitle: "Студенти та молоді репортери вчитимуться працювати з відкритими реєстрами, візуалізацією даних та верифікацією супутникових знімків.",
+                category: "Суспільство",
+                format: "Фоторепортаж",
+                formatIcon: "camera",
+                isFeatured: false,
+                date: "5 грудня 2026, 10:45",
+                timeShort: "10:45",
+                readTime: "4 хв читання",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 1840,
+                image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80",
+                imageCaption: "Робочий простір нової медіалабораторії під час першого воркшопу з аналізу відкритих даних. Фото: Медіапростір",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Робочий простір нової медіалабораторії під час першого воркшопу з аналізу відкритих даних."
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Команда студентів-дослідників готує інтерактивну карту екологічного моніторингу регіону."
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Обговорення редакційних стандартів перевірки джерел та роботи з великими масивами інформації."
+                    }
+                ],
+                hasAudio: true,
+                audioTitle: "Аудіокоментар: керівниця проєкту про перші розслідування студентів",
+                audioDuration: 45,
+                hasVideo: false,
+                content: [
+                    "Сучасна журналістика дедалі більше спирається на точні цифри, супутникові знімки та аналіз державних реєстрів. Саме для підготовки фахівців, здатних перетворювати складні таблиці на зрозумілі історії, у Львові запрацювала відкрита медіалабораторія.",
+                    "Простір обладнали потужними робочими станціями, студією для запису подкастів та інтерактивними панелями для командної роботи над розслідуваннями. Навчання тут побудоване не на сухій теорії, а на реальних кейсах — від аналізу міських бюджетів до відстеження відбудови інфраструктури.",
+                    "«Ми хочемо, щоб молоді журналісти не боялися великих масивів даних. Коли репортер вміє самостійно перевірити тендерну документацію чи побудувати інтерактивну карту, довіра аудиторії до такого медіа зростає в рази», — зазначає координаторка освітньої програми Марія Савченко.",
+                    "Уже в перший місяць роботи учасники лабораторії планують презентувати серію мультимедійних матеріалів про доступність громадського транспорту та енергоефективність навчальних закладів."
+                ],
+                quote: {
+                    text: "Якісна журналістика сьогодні — це поєднання класичних стандартів перевірки фактів та цифрових інструментів візуалізації.",
+                    author: "Аріана Савчук, Головний редактор"
+                }
+            },
+            {
+                id: 2,
+                title: "«Голоси міст»: як культурні ініціативи та локальні музеї зберігають пам'ять громад",
+                subtitle: "Великий аудіорепортаж і розмова з кураторами виставок про те, чому документальні історії людей стали головним трендом року.",
+                category: "Подкасти та аудіо",
+                format: "Аудіо / Подкаст",
+                formatIcon: "audio",
+                isFeatured: false,
+                date: "5 грудня 2026, 09:30",
+                timeShort: "09:30",
+                readTime: "6 хв читання + аудіо",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 1420,
+                image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=80",
+                imageCaption: "Запис чергового епізоду документального аудіосеріалу в студії «Медіапростору». Фото: Архів редакції",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Запис чергового епізоду документального аудіосеріалу в студії «Медіапростору»."
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Підготовка звукового оформлення та архівних записів для випуску."
+                    }
+                ],
+                hasAudio: true,
+                audioTitle: "Випуск #14: «Голоси міст» — фрагмент розмови з істориками та звуковий ландшафт",
+                audioDuration: 45,
+                hasVideo: false,
+                content: [
+                    "Аудіоформати переживають справжній ренесанс в українському медіапросторі. Слухачі шукають глибшого занурення в тему, живих інтонацій та щирих розмов, які неможливо передати в короткій новинній замітці.",
+                    "У новому випуску редакційного подкасту ми вирушили до кількох регіональних музеїв та культурних хабів, які за останні роки перетворилися з тихих архівів на активні центри життя громад. Там збирають усні історії мешканців, оцифровують родинні фотоальбоми та створюють звукові екскурсії.",
+                    "Натисніть кнопку відтворення в плеєрі вище, щоб послухати фрагмент випуску із записом живих інтерв'ю та атмосферним звуковим супроводом."
+                ],
+                quote: {
+                    text: "Коли людина розповідає історію своєї вулиці чи будинку власним голосом, історія перестає бути абстрактним параграфом з підручника.",
+                    author: "Аріана Савчук, Головний редактор"
+                }
+            },
+            {
+                id: 3,
+                title: "Як знімають сучасні документальні відеорепортажі: за лаштунками мобільної знімальної групи",
+                subtitle: "Відеоогляд техніки, світла та принципів драматургії, які дозволяють двом журналістам створити фільм рівня національного телеефіру.",
+                category: "Відеорепортажі",
+                format: "Відеорепортаж",
+                formatIcon: "video",
+                isFeatured: false,
+                date: "4 грудня 2026, 18:15",
+                timeShort: "Вчора",
+                readTime: "5 хв читання + відео",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 2310,
+                image: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80",
+                imageCaption: "Робота оператора під час зйомок вуличного репортажу на світанку. Кадр зі знімального майданчика",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Робота оператора під час зйомок вуличного репортажу на світанку."
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Налаштування камери та портативного звукового рекордера перед записом інтерв'ю."
+                    }
+                ],
+                hasAudio: false,
+                hasVideo: true,
+                videoTitle: "Відеорепортаж: Один день із життя репортерської групи (Демо-відео)",
+                content: [
+                    "Компактні бездзеркальні камери, радіопетлички та мобільні монтажні станції докорінно змінили телевізійну та веб-документалістику. Сьогодні для створення глибокого відеорепортажу не потрібен великий автопарк техніки.",
+                    "У нашому відеоматеріалі ми показуємо повний цикл виробництва спецрепортажу: від ранкового планування маршруту та пошуку героїв до вечірнього монтажу та кольорокорекції.",
+                    "Головне правило сучасної відеожурналістики залишається незмінним — техніка має лише допомагати розкрити характер героя, а не заважати щирій розмові в кадрі."
+                ],
+                quote: {
+                    text: "Глядач пробачить легке тремтіння камери в динамічній сцені, але ніколи не пробачить фальші чи неякісного звуку.",
+                    author: "Аріана Савчук, Головний редактор"
+                }
+            },
+            {
+                id: 4,
+                title: "Штучний інтелект у редакціях: як українські медіа впроваджують перевірку фактів у реальному часі",
+                subtitle: "Аналітичний огляд алгоритмів, які допомагають журналістам розпізнавати діпфейки, синтезовані голоси та маніпулятивні кампанії в соцмережах.",
+                category: "Технології",
+                format: "Стаття",
+                formatIcon: "article",
+                isFeatured: false,
+                date: "4 грудня 2026, 15:20",
+                timeShort: "Вчора",
+                readTime: "7 хв читання",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 1950,
+                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+                imageCaption: "Візуалізація роботи нейромережевих алгоритмів аналізу медіаконтенту. Ілюстративне фото",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Системи автоматичного аналізу метаданих допомагають виявляти монтаж у відеороликах."
+                    }
+                ],
+                hasAudio: true,
+                audioTitle: "Експрес-коментар експерта з кібербезпеки про розпізнавання діпфейків",
+                audioDuration: 45,
+                hasVideo: false,
+                content: [
+                    "З розвитком генеративних моделей перевірка автентичності фото та відео стала одним із головних викликів для новинних редакцій. Щодня у мережі з'являються сотні візуальних фейків, створених для емоційного впливу на аудиторію.",
+                    "Українські фактчекінгові команди та великі інформаційні портали вже використовують спеціалізовані програмні інструменти, які аналізують цифрові сліди файлів, структуру пікселів та спектрограму аудіодоріжок за лічені секунди.",
+                    "Проте експерти наголошують: жоден алгоритм не замінює критичного мислення редактора. Остаточне рішення про публікацію завжди ухвалює людина після перевірки щонайменше двох незалежних джерел."
+                ],
+                quote: {
+                    text: "Технології — це лише підсилювач. Вони прискорюють рутинну перевірку, але відповідальність за кожне слово несе редакція.",
+                    author: "Аріана Савчук, Головний редактор"
+                }
+            },
+            {
+                id: 5,
+                title: "Відродження локальної преси: чому мешканці невеликих громад дедалі частіше підтримують місцеві медіа",
+                subtitle: "Дослідження медіаспоживання показало зростання довіри до гіперлокальних новин, які вирішують конкретні проблеми міст і селищ.",
+                category: "Культура та медіа",
+                format: "Стаття",
+                formatIcon: "article",
+                isFeatured: false,
+                date: "4 грудня 2026, 11:10",
+                timeShort: "Вчора",
+                readTime: "5 хв читання",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 1120,
+                image: "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1200&q=80",
+                imageCaption: "Свіжа преса та цифрові видання залишаються важливим інструментом комунікації в громадах.",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Локальні редакції поєднують друковані спецвипуски та оперативні телеграм-канали."
+                    }
+                ],
+                hasAudio: false,
+                hasVideo: false,
+                content: [
+                    "Коли людині потрібно дізнатися про графік руху приміських автобусів, ремонт школи чи роботу місцевої амбулаторії, глобальні новини не дають відповіді. Саме тому гіперлокальні медіа переживають нову хвилю популярності.",
+                    "За даними опитування Інституту медіадосліджень, понад 68% респондентів у невеликих містах регулярно читають місцеві сайти та підтримують їх через спільноти читачів.",
+                    "Найуспішнішими стають ті редакції, які залучають самих мешканців до формування порядку денного — проводять відкриті зустрічі, опитування та публікують історії місцевих волонтерів і підприємців."
+                ],
+                quote: {
+                    text: "Локальне медіа — це дзеркало громади. Коли люди бачать, що публікація допомагає відремонтувати дорогу чи зберегти парк, вони стають амбасадорами видання.",
+                    author: "Аріана Савчук, Головний редактор"
+                }
+            },
+            {
+                id: 6,
+                title: "Архітектура без бар'єрів: як українські університети адаптують кампуси для всіх студентів",
+                subtitle: "Фотоісторія з трьох вишів, де оновили бібліотеки, аудиторії та громадські простори за принципами універсального дизайну.",
+                category: "Суспільство",
+                format: "Фоторепортаж",
+                formatIcon: "camera",
+                isFeatured: false,
+                date: "3 грудня 2026, 16:40",
+                timeShort: "3 груд",
+                readTime: "4 хв читання",
+                author: "Аріана Савчук",
+                authorRole: "Головний редактор",
+                views: 980,
+                image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80",
+                imageCaption: "Оновлений читальний зал та безбар'єрний вхід до університетської бібліотеки.",
+                gallery: [
+                    {
+                        url: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Оновлений читальний зал та безбар'єрний вхід до університетської бібліотеки."
+                    },
+                    {
+                        url: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80",
+                        caption: "Зона індивідуальної роботи з адаптованими меблями та освітленням."
+                    }
+                ],
+                hasAudio: false,
+                hasVideo: true,
+                videoTitle: "Відеоекскурсія оновленим студентським простором",
+                content: [
+                    "Доступність освіти починається з фізичного простору. Пандуси з правильним кутом нахилу, тактильна навігація, контрастне маркування сходів та просторі ліфти стають новим стандартом для українських закладів вищої освіти.",
+                    "У межах проєкту «Відкритий кампус» архітектори разом зі студентами провели аудит навчальних корпусів та запропонували рішення, які роблять пересування комфортним для кожного.",
+                    "Окрім фізичної доступності, університети впроваджують цифрову безбар'єрність: адаптують електронні бібліотеки та навчальні платформи для людей із порушеннями зору та слуху."
+                ],
+                quote: {
+                    text: "Універсальний дизайн зручний для всіх без винятку — і для людини на кріслі колісному, і для студента з важким рюкзаком чи валізою.",
+                    author: "Аріана Савчук, Головний редактор"
+                }
+            }
+        ];
+
+        // 2. СПИСОК РУБРИК
+        const CATEGORIES = [
+            { id: 'all', label: 'Усі новини' },
+            { id: 'Суспільство', label: 'Суспільство' },
+            { id: 'Культура та медіа', label: 'Культура та медіа' },
+            { id: 'Технології', label: 'Технології' },
+            { id: 'Подкасти та аудіо', label: 'Подкасти та аудіо' },
+            { id: 'Відеорепортажі', label: 'Відеорепортажі' },
+{ id: 'Колонка Аріани', label: 'Колонка Аріани' }
+        ];
+
+        // Стан додатку
+        let currentCategory = 'all';
+        let currentSearchQuery = '';
+        let activeArticleId = null;
+
+        // 3. СИНТЕЗАТОР АУДІО (Web Audio API) ДЛЯ РЕАЛЬНОГО ВІДТВОРЕННЯ ПОДКАСТУ БЕЗ ЗОВНІШНІХ ЗАЛЕЖНОСТЕЙ
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let audioInterval = null;
+        let audioCurrentTime = 0;
+        const audioTotalDuration = 45; // 45 секунд демо-ефіру
+        let activeAudioSource = null; // 'sidebar' або 'article'
+
+        function playGentleAmbientPulse() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                // Створюємо м'який приємний радіо-джингл / ембієнт-тон при кожному такті
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                // Пентатонічні ноти для приємного фонового звучання медіа-подкасту
+                const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+                const freq = notes[audioCurrentTime % notes.length];
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.7);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.75);
+            } catch (e) {
+                // Якщо браузер блокує звук до взаємодії, прогрес-бар все одно працює коректно
+            }
+        }
+
+        function formatSeconds(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = Math.floor(sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function toggleAudio(source) {
+            if (isAudioPlaying && activeAudioSource === source) {
+                pauseAudio();
+            } else {
+                if (isAudioPlaying) pauseAudio();
+                activeAudioSource = source;
+                startAudio();
+            }
+        }
+
+        function startAudio() {
+            isAudioPlaying = true;
+            updateAudioUI();
+            playGentleAmbientPulse();
+
+            audioInterval = setInterval(() => {
+                audioCurrentTime++;
+                if (audioCurrentTime >= audioTotalDuration) {
+                    audioCurrentTime = 0;
+                    pauseAudio();
+                    return;
+                }
+                playGentleAmbientPulse();
+                updateAudioUI();
+            }, 1000);
+        }
+
+        function pauseAudio() {
+            isAudioPlaying = false;
+            clearInterval(audioInterval);
+            updateAudioUI();
+        }
+
+        function seekAudio(value) {
+            audioCurrentTime = parseInt(value, 10);
+            updateAudioUI();
+        }
+
+        function updateAudioUI() {
+            const percent = (audioCurrentTime / audioTotalDuration) * 100;
+            const timeStr = `${formatSeconds(audioCurrentTime)} / ${formatSeconds(audioTotalDuration)}`;
+
+            const playSvg = `<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>`;
+            const pauseSvg = `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zm7 0a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/></svg>`;
+
+            // Оновлення плеєра в сайдбарі
+            const sbBtn = document.getElementById('sidebar-play-btn');
+            const sbProgress = document.getElementById('sidebar-audio-progress');
+            const sbTime = document.getElementById('sidebar-audio-time');
+            const sbStatus = document.getElementById('sidebar-audio-status');
+
+            if (sbBtn) {
+                const isSbActive = isAudioPlaying && activeAudioSource === 'sidebar';
+                sbBtn.innerHTML = isSbActive ? pauseSvg : playSvg;
+                sbStatus.textContent = isSbActive ? 'Відтворюється аудіовипуск...' : 'Натисніть для прослуховування';
+                if (activeAudioSource === 'sidebar' || !activeAudioSource) {
+                    sbProgress.style.width = `${percent}%`;
+                    sbTime.textContent = timeStr;
+                }
+            }
+
+            // Оновлення плеєра всередині статті (якщо відкрита)
+            const artBtn = document.getElementById('article-play-btn');
+            const artSlider = document.getElementById('article-audio-slider');
+            const artTime = document.getElementById('article-audio-time');
+            const artStatus = document.getElementById('article-audio-status');
+
+            if (artBtn) {
+                const isArtActive = isAudioPlaying && activeAudioSource === 'article';
+                artBtn.innerHTML = isArtActive ? pauseSvg : playSvg;
+                artStatus.textContent = isArtActive ? 'Відтворення аудіодоріжки (звук увімкнено)' : 'Готово до прослуховування';
+                artSlider.value = audioCurrentTime;
+                artSlider.style.background = `linear-gradient(to right, #be123c ${percent}%, #cbd5e1 ${percent}%)`;
+                artTime.textContent = timeStr;
+            }
+        }
+
+        // 4. ІНІЦІАЛІЗАЦІЯ НАВІГАЦІЇ ТА ДАТИ
+        function initApp() {
+            renderCategories();
+            renderSidebarLists();
+            renderPortalContent();
+        }
+
+        function renderCategories() {
+            const nav = document.getElementById('category-nav');
+            nav.innerHTML = CATEGORIES.map(cat => {
+                const isActive = currentCategory === cat.id;
+                return `
+                    <li>
+                        <button 
+                            onclick="selectCategory('${cat.id}')" 
+                            class="px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all ${
+                                isActive 
+                                ? 'bg-brand-dark text-white shadow-sm' 
+                                : 'text-slate-600 hover:text-brand-dark hover:bg-slate-100'
+                            }">
+                            ${cat.label}
+                        </button>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        // 5. ФІЛЬТРАЦІЯ ТА ПОШУК
+        function selectCategory(catId) {
+            currentCategory = catId;
+            if (activeArticleId !== null) {
+                closeArticle(false);
+            }
+            renderCategories();
+            renderPortalContent();
+        }
+
+        function handleSearch(query) {
+            currentSearchQuery = query.trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (currentSearchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            if (activeArticleId !== null) {
+                closeArticle(false);
+            }
+            renderPortalContent();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            handleSearch('');
+            input.focus();
+        }
+
+        function resetToHome(event) {
+            if (event) event.preventDefault();
+            currentCategory = 'all';
+            currentSearchQuery = '';
+            const input = document.getElementById('search-input');
+            if (input) input.value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            
+            if (activeArticleId !== null) {
+                closeArticle(false);
+            }
+            renderCategories();
+            renderPortalContent();
+        }
+
+        function getFilteredArticles() {
+            return ARTICLES_DATA.filter(article => {
+                const matchesCat = currentCategory === 'all' || article.category === currentCategory;
+                const matchesSearch = !currentSearchQuery || 
+                    article.title.toLowerCase().includes(currentSearchQuery) ||
+                    article.subtitle.toLowerCase().includes(currentSearchQuery) ||
+                    article.author.toLowerCase().includes(currentSearchQuery) ||
+                    article.category.toLowerCase().includes(currentSearchQuery) ||
+                    article.content.some(p => p.toLowerCase().includes(currentSearchQuery));
+                return matchesCat && matchesSearch;
+            });
+        }
+
+        // 6. ГЕНЕРАЦІЯ БЕЙДЖІВ ФОРМАТУ
+        function getFormatBadgeHTML(format, iconType) {
+            let iconSvg = '';
+            let colorClasses = 'bg-slate-100 text-slate-700 border-slate-200';
+
+            if (iconType === 'audio') {
+                colorClasses = 'bg-rose-50 text-brand-accent border-rose-200';
+                iconSvg = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"/></svg>`;
+            } else if (iconType === 'video') {
+                colorClasses = 'bg-blue-50 text-brand-primary border-blue-200';
+                iconSvg = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/></svg>`;
+            } else if (iconType === 'camera') {
+                colorClasses = 'bg-amber-50 text-amber-800 border-amber-200';
+                iconSvg = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>`;
+            } else {
+                iconSvg = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg>`;
+            }
+
+            return `
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${colorClasses}">
+                    ${iconSvg}
+                    ${format}
+                </span>
+            `;
+        }
+
+        // 7. ВІДОБРАЖЕННЯ ГОЛОВНОЇ СТОРІНКИ ТА КАРТОК
+        function renderPortalContent() {
+            const filtered = getFilteredArticles();
+            const heroSection = document.getElementById('hero-section');
+            const grid = document.getElementById('articles-grid');
+            const emptyState = document.getElementById('empty-state');
+            const filterBanner = document.getElementById('filter-banner');
+            const gridHeading = document.getElementById('grid-heading');
+
+            // Баннер фільтрів
+            if (currentCategory !== 'all' || currentSearchQuery !== '') {
+                filterBanner.classList.remove('hidden');
+                const catName = currentCategory === 'all' ? 'Усі рубрики' : currentCategory;
+                const searchPart = currentSearchQuery ? ` • Пошук: «${currentSearchQuery}»` : '';
+                document.getElementById('filter-label').textContent = catName + searchPart;
+                document.getElementById('filter-count').textContent = `(знайдено: ${filtered.length})`;
+                gridHeading.textContent = currentCategory === 'all' ? 'Результати пошуку' : currentCategory;
+            } else {
+                filterBanner.classList.add('hidden');
+                gridHeading.textContent = 'Останні публікації';
+            }
+
+            if (filtered.length === 0) {
+                heroSection.innerHTML = '';
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Головний блок (Hero): беремо першу новину зі списку
+            const heroArticle = filtered[0];
+            const remainingArticles = filtered.slice(1);
+
+            heroSection.innerHTML = `
+                <article onclick="openArticle(${heroArticle.id})" class="group cursor-pointer bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="relative min-h-[360px] sm:min-h-0 sm:aspect-[21/10] flex flex-col justify-between overflow-hidden bg-slate-900">
+                        <img 
+                            src="${heroArticle.image}" 
+                            alt="${heroArticle.title}" 
+                            onerror="this.src='https://placehold.co/1200x600/0f172a/ffffff?text=МЕДІАПРОСТІР'"
+                            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/20"></div>
+                        
+                        <!-- Верхні бейджі -->
+                        <div class="relative z-10 p-4 sm:p-6 flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-brand-accent text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow">
+                                Головне • ${heroArticle.category}
+                            </span>
+                            ${getFormatBadgeHTML(heroArticle.format, heroArticle.formatIcon)}
+                        </div>
+
+                        <!-- Нижній текстовий блок -->
+                        <div class="relative z-10 p-4 sm:p-8 pt-6 text-white">
+                            <h1 class="font-serif font-black text-lg sm:text-3xl leading-snug sm:leading-tight mb-2 group-hover:text-rose-200 transition-colors">
+                                ${heroArticle.title}
+                            </h1>
+                            <p class="text-xs sm:text-base text-slate-200 line-clamp-2 sm:line-clamp-2 max-w-3xl mb-3 leading-relaxed">
+                                ${heroArticle.subtitle}
+                            </p>
+                            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs text-slate-300">
+                                <span class="font-semibold text-white">${heroArticle.author}</span>
+                                <span>•</span>
+                                <span>${heroArticle.date}</span>
+                                <span>•</span>
+                                <span>${heroArticle.readTime}</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `;
+
+            // Сітка решти карток
+            if (remainingArticles.length === 0) {
+                grid.innerHTML = '';
+            } else {
+                grid.innerHTML = remainingArticles.map(art => `
+                    <article onclick="openArticle(${art.id})" class="group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition-all flex flex-col">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                            <img 
+                                src="${art.image}" 
+                                alt="${art.title}" 
+                                onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=Новина'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute top-3 left-3">
+                                ${getFormatBadgeHTML(art.format, art.formatIcon)}
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs font-semibold text-brand-primary mb-2">
+                                    <span>${art.category}</span>
+                                    <span class="text-slate-400 font-normal">${art.timeShort}</span>
+                                </div>
+                                <h3 class="font-serif font-bold text-lg text-brand-dark leading-snug mb-2 group-hover:text-brand-accent transition-colors">
+                                    ${art.title}
+                                </h3>
+                                <p class="text-sm text-slate-600 line-clamp-2 leading-relaxed mb-4">
+                                    ${art.subtitle}
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span class="font-medium text-slate-700">${art.author}</span>
+                                <span>${art.readTime}</span>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            }
+        }
+
+        // 8. ЗАПОВНЕННЯ БОКОВОЇ ПАНЕЛІ (СТРІЧКА + ПОПУЛЯРНЕ)
+        function renderSidebarLists() {
+            const tickerList = document.getElementById('news-ticker-list');
+            const popularList = document.getElementById('popular-list');
+
+            tickerList.innerHTML = ARTICLES_DATA.map((art, idx) => `
+                <div class="${idx > 0 ? 'pt-3.5' : ''}">
+                    <button onclick="openArticle(${art.id})" class="text-left group block w-full">
+                        <div class="flex items-center gap-2 text-xs mb-1">
+                            <span class="font-bold text-brand-accent">${art.timeShort}</span>
+                            <span class="text-slate-300">•</span>
+                            <span class="text-slate-500 font-medium">${art.category}</span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-800 group-hover:text-brand-primary transition-colors leading-snug">
+                            ${art.title}
+                        </h4>
+                    </button>
+                </div>
+            `).join('');
+
+            const sortedByViews = [...ARTICLES_DATA].sort((a, b) => b.views - a.views).slice(0, 4);
+            popularList.innerHTML = sortedByViews.map((art, idx) => `
+                <li class="flex items-start gap-3">
+                    <span class="font-serif font-black text-2xl text-slate-200 leading-none select-none">
+                        0${idx + 1}
+                    </span>
+                    <button onclick="openArticle(${art.id})" class="text-left group">
+                        <h4 class="text-sm font-semibold text-slate-800 group-hover:text-brand-accent transition-colors leading-snug">
+                            ${art.title}
+                        </h4>
+                        <span class="text-[11px] text-slate-400 mt-1 block">${art.views.toLocaleString('uk-UA')} переглядів</span>
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        // 9. ПОВНОЦІННЕ ЧИТАННЯ СТАТТІ З МУЛЬТИМЕДІА (АУДІО, ВІДЕО, ГАЛЕРЕЯ)
+        let currentGalleryIndex = 0;
+
+        function openArticle(id) {
+            const article = ARTICLES_DATA.find(a => a.id === id);
+            if (!article) return;
+
+            activeArticleId = id;
+            currentGalleryIndex = 0;
+
+            // Перемикаємо видимість блоків
+            document.getElementById('portal-feed-view').classList.add('hidden');
+            const readerView = document.getElementById('article-reader-view');
+            readerView.classList.remove('hidden');
+
+            const container = document.getElementById('article-content-container');
+
+            // Блок аудіоплеєра, якщо є в матеріалі
+            const audioPlayerHTML = article.hasAudio ? `
+                <div class="my-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-brand-accent text-white text-[11px] font-bold uppercase tracking-wider">
+                                Аудіоверсія / Коментар
+                            </span>
+                            <span id="article-audio-status" class="text-xs text-slate-500 font-medium">Готово до прослуховування</span>
+                        </div>
+                    </div>
+                    <p class="text-sm font-bold text-brand-dark mb-3">
+                        ${article.audioTitle || 'Озвучена версія матеріалу та редакційний аудіосупровід'}
+                    </p>
+                    <div class="flex items-center gap-3 sm:gap-4 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                        <button id="article-play-btn" onclick="toggleAudio('article')" class="w-11 h-11 rounded-full bg-brand-accent hover:bg-rose-600 text-white flex items-center justify-center shrink-0 transition-transform active:scale-95 shadow" aria-label="Слухати аудіо">
+                            <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                        </button>
+                        <div class="flex-1">
+                            <input 
+                                id="article-audio-slider" 
+                                type="range" 
+                                min="0" 
+                                max="${audioTotalDuration}" 
+                                value="${audioCurrentTime}" 
+                                oninput="seekAudio(this.value)"
+                                class="audio-slider w-full bg-slate-200 rounded-lg h-1.5"
+                            >
+                            <div class="flex justify-between text-xs text-slate-500 mt-1.5 font-mono">
+                                <span id="article-audio-time">${formatSeconds(audioCurrentTime)} / ${formatSeconds(audioTotalDuration)}</span>
+                                <span>Стерео • MP3 / WebAudio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ` : '';
+
+            // Блок інтерактивного відеоплеєра для відеорепортажів (або за наявності відео)
+            const videoPlayerHTML = article.hasVideo ? `
+                <div class="my-6 bg-brand-dark text-white rounded-2xl overflow-hidden border border-slate-800 shadow-lg">
+                    <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-200">${article.videoTitle}</span>
+                        </div>
+                        <span class="text-xs text-slate-400">HD 1080p</span>
+                    </div>
+                    <div class="relative aspect-video bg-black flex items-center justify-center">
+                        <!-- Використовуємо надійне відкрите тестове відео з офіційного сховища W3C/MDN із резервним постером -->
+                        <video 
+                            id="reportage-video"
+                            controls 
+                            playsinline
+                            poster="${article.image}"
+                            class="w-full h-full object-cover"
+                        >
+                            <source src="${article.customVideoUrl || 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'}" type="video/mp4">
+                            Ваш браузер не підтримує відтворення відео.
+                        </video>
+                    </div>
+                    <div class="px-4 py-2.5 bg-slate-900/90 text-xs text-slate-400 flex justify-between items-center">
+                        <span>Демонстраційний відеопотік редакції «Медіапростір»</span>
+                        <span>Натисніть Play у вікні плеєра</span>
+                    </div>
+                </div>
+            ` : '';
+
+            // Галерея фото, якщо ілюстрацій більше однієї
+            const galleryHTML = article.gallery && article.gallery.length > 1 ? `
+                <div class="my-8 bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-serif font-bold text-base text-brand-dark">Фотогалерея репортажу (${article.gallery.length} фото)</h4>
+                        <span id="gallery-counter" class="text-xs font-semibold text-slate-500">1 / ${article.gallery.length}</span>
+                    </div>
+                    <div class="relative rounded-xl overflow-hidden bg-slate-900 aspect-[16/10]">
+                        <img id="gallery-main-img" src="${article.gallery[0].url}" alt="Фото галереї" class="w-full h-full object-cover transition-opacity duration-300">
+                        <button onclick="changeGallerySlide(-1, ${article.id})" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-colors" aria-label="Попереднє фото">
+                            ←
+                        </button>
+                        <button onclick="changeGallerySlide(1, ${article.id})" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-colors" aria-label="Наступне фото">
+                            →
+                        </button>
+                    </div>
+                    <p id="gallery-caption" class="text-xs text-slate-600 mt-2.5 italic">
+                        ${article.gallery[0].caption}
+                    </p>
+                    <div class="flex gap-2 mt-3 overflow-x-auto pb-1">
+                        ${article.gallery.map((item, idx) => `
+                            <button onclick="setGallerySlide(${idx}, ${article.id})" class="w-16 h-11 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${idx === 0 ? 'border-brand-accent scale-105' : 'border-transparent opacity-70 hover:opacity-100'}" id="gallery-thumb-${idx}">
+                                <img src="${item.url}" alt="Мініатюра ${idx+1}" class="w-full h-full object-cover">
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            container.innerHTML = `
+                <div class="p-6 sm:p-10">
+                    <!-- Метадані -->
+                    <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                        <span class="px-3 py-1 rounded-full bg-brand-dark text-white text-xs font-bold uppercase tracking-wider">
+                            ${article.category}
+                        </span>
+                        ${getFormatBadgeHTML(article.format, article.formatIcon)}
+                        <span class="text-xs text-slate-500 ml-auto">${article.date} • ${article.readTime}</span>
+                    </div>
+
+                    <!-- Заголовок та підзаголовок -->
+                    <h1 class="font-serif font-black text-2xl sm:text-4xl text-brand-dark leading-tight mb-4">
+                        ${article.title}
+                    </h1>
+                    <p class="text-base sm:text-xl text-slate-600 leading-relaxed mb-6 font-normal">
+                        ${article.subtitle}
+                    </p>
+
+                    <!-- Автор -->
+                    <div class="flex items-center gap-3 py-4 border-y border-slate-100 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 text-brand-dark font-serif font-bold flex items-center justify-center text-sm">
+                            ${article.author.split(' ').map(n => n[0]).join('')}
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-brand-dark">${article.author}</div>
+                            <div class="text-xs text-slate-500">${article.authorRole}</div>
+                        </div>
+                    </div>
+
+                    <!-- Головне фото -->
+                    <figure class="mb-8">
+                        <div class="rounded-2xl overflow-hidden bg-slate-100 aspect-[16/9]">
+                            <img 
+                                src="${article.image}" 
+                                alt="${article.title}" 
+                                onerror="this.src='https://placehold.co/1200x675/0f172a/ffffff?text=МЕДІАПРОСТІР'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <figcaption class="text-xs text-slate-500 mt-2.5 leading-relaxed">
+                            ${article.imageCaption}
+                        </figcaption>
+                    </figure>
+
+                    <!-- Вбудований відеоплеєр (якщо відеорепортаж) -->
+                    ${videoPlayerHTML}
+
+                    <!-- Вбудований аудіоплеєр -->
+                    ${audioPlayerHTML}
+
+                    <!-- Основний текст статті -->
+                    <div class="space-y-5 text-base sm:text-lg text-slate-800 leading-relaxed">
+                        ${article.content.map((paragraph, index) => {
+                            let block = `<p>${paragraph}</p>`;
+                            if (article.inlinePhotoAfter && paragraph.includes(article.inlinePhotoAfter.afterPhrase)) {
+                                block += `
+                                    <figure class="my-7">
+                                        <div class="rounded-2xl overflow-hidden bg-slate-100 aspect-[16/10]">
+                                            <img 
+                                                src="${article.inlinePhotoAfter.url}" 
+                                                alt="${article.inlinePhotoAfter.caption || article.title}" 
+                                                onerror="this.src='https://placehold.co/1200x750/0f172a/ffffff?text=МЕДІАПРОСТІР'"
+                                                class="w-full h-full object-cover"
+                                            >
+                                        </div>
+                                        <figcaption class="text-xs text-slate-500 mt-2.5 leading-relaxed">
+                                            ${article.inlinePhotoAfter.caption || ''}
+                                        </figcaption>
+                                    </figure>
+                                `;
+                            }
+                            // Вставляємо редакційну цитату після другого абзацу
+                            if (index === 1 && article.quote) {
+                                block += `
+                                    <blockquote class="my-7 pl-5 sm:pl-6 border-l-4 border-brand-accent bg-rose-50/40 py-4 pr-4 rounded-r-2xl">
+                                        <p class="font-serif italic text-lg sm:text-xl text-brand-dark leading-relaxed mb-2">
+                                            «${article.quote.text}»
+                                        </p>
+                                        <footer class="text-xs sm:text-sm font-semibold text-brand-accent">
+                                            — ${article.quote.author}
+                                        </footer>
+                                    </blockquote>
+                                `;
+                            }
+                            return block;
+                        }).join('')}
+                    </div>
+
+                    <!-- Фотогалерея -->
+                    ${galleryHTML}
+                </div>
+            `;
+
+            updateAudioUI();
+
+            // Схожі матеріали
+            const related = ARTICLES_DATA.filter(a => a.id !== id).slice(0, 2);
+            document.getElementById('related-articles').innerHTML = related.map(rel => `
+                <div onclick="openArticle(${rel.id})" class="cursor-pointer bg-white rounded-2xl border border-slate-200 p-4 flex gap-4 items-center hover:shadow-md transition-all group">
+                    <img src="${rel.image}" alt="${rel.title}" class="w-24 h-20 rounded-xl object-cover shrink-0">
+                    <div>
+                        <span class="text-[11px] font-bold text-brand-accent uppercase">${rel.category}</span>
+                        <h4 class="font-serif font-bold text-sm text-brand-dark group-hover:text-brand-primary transition-colors line-clamp-2 mt-0.5">
+                            ${rel.title}
+                        </h4>
+                    </div>
+                </div>
+            `).join('');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeArticle(shouldScroll = true) {
+            activeArticleId = null;
+            // Зупиняємо відео, якщо воно відтворювалося
+            const vid = document.getElementById('reportage-video');
+            if (vid) vid.pause();
+
+            document.getElementById('article-reader-view').classList.add('hidden');
+            document.getElementById('portal-feed-view').classList.remove('hidden');
+            if (shouldScroll) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Управління фотогалереєю всередині статті
+        function changeGallerySlide(direction, articleId) {
+            const article = ARTICLES_DATA.find(a => a.id === articleId);
+            if (!article || !article.gallery) return;
+            const total = article.gallery.length;
+            currentGalleryIndex = (currentGalleryIndex + direction + total) % total;
+            setGallerySlide(currentGalleryIndex, articleId);
+        }
+
+        function setGallerySlide(index, articleId) {
+            const article = ARTICLES_DATA.find(a => a.id === articleId);
+            if (!article || !article.gallery) return;
+            currentGalleryIndex = index;
+
+            const slide = article.gallery[index];
+            document.getElementById('gallery-main-img').src = slide.url;
+            document.getElementById('gallery-caption').textContent = slide.caption;
+            document.getElementById('gallery-counter').textContent = `${index + 1} / ${article.gallery.length}`;
+
+            article.gallery.forEach((_, idx) => {
+                const thumb = document.getElementById(`gallery-thumb-${idx}`);
+                if (thumb) {
+                    if (idx === index) {
+                        thumb.classList.add('border-brand-accent', 'scale-105');
+                        thumb.classList.remove('border-transparent', 'opacity-70');
+                    } else {
+                        thumb.classList.remove('border-brand-accent', 'scale-105');
+                        thumb.classList.add('border-transparent', 'opacity-70');
+                    }
+                }
+            });
+        }
+
+        // 10. МОДАЛЬНЕ ВІКНО ТА КОПІЮВАННЯ ПОСИЛАННЯ
+        function openAboutModal() {
+            document.getElementById('about-modal').classList.remove('hidden');
+        }
+
+        function closeAboutModal() {
+            document.getElementById('about-modal').classList.add('hidden');
+        }
+
+        function copyArticleLink() {
+            const dummyInput = document.createElement('input');
+            dummyInput.value = window.location.href;
+            document.body.appendChild(dummyInput);
+            dummyInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummyInput);
+
+            showToast('Посилання на матеріал скопійовано в буфер обміну');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Запуск при завантаженні сторінки
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
